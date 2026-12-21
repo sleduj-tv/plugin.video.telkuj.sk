@@ -208,3 +208,44 @@ def resolve(channel):
         if exc.code in (401, 403, 451):
             raise ValueError('Prima: pristup k vysielaniu bol odmietnuty (HTTP %d).' % exc.code) from None
         raise
+
+
+HBO_CHANNELS = {'hbo': 'HBO', 'hbo2': 'HBO 2', 'hbo3': 'HBO 3'}
+HBO_STREAMS = {
+    'hbo': ('https://prima-ott-live-prot.ssl.cdn.cra.cz/origin/play/prima/hbo_adria/manifest.mpd',
+            'abc1b07a5e6f91233c70d6c4eedd5547:aed48e9dff54614d86f517fd1c0c6db2'),
+    'hbo2': ('https://prima-ott-live-prot.ssl.cdn.cra.cz/origin/play/prima/hbo_adria2/manifest.mpd',
+             '9b7a5257d6b29498766ff016d723660f:00c2540730181d13a3e7b07a4e8f98d8'),
+    'hbo3': ('https://prima-ott-live-prot.ssl.cdn.cra.cz/origin/play/prima/hbo_adria3/manifest.mpd',
+             'ddf14b14886b354e34dbc8e4a6b76fb6:4a4834e71082db20a8863d226c2ae7d4'),
+}
+
+
+def hbo_enabled():
+    return xbmcaddon.Addon().getSettingBool('hbo_enabled')
+
+
+def is_hbo(channel):
+    return channel in HBO_CHANNELS
+
+
+def license_key(channel):
+    entry = HBO_STREAMS.get(channel)
+    return entry[1] if entry else None
+
+
+def diagnose_mpd(url):
+    result = _probe(url, 'MPD')
+    if not result:
+        return
+    _log('MPD: %s' % ('ok' if '<MPD' in result[1] else 'missing MPD element'))
+
+
+def resolve_hbo(channel):
+    """Vrati (mpd_url, mime). Kluc sa cita zvlast cez license_key()."""
+    entry = HBO_STREAMS.get(channel)
+    if not entry:
+        raise ValueError('Neznama HBO stanica.')
+    if xbmcaddon.Addon().getSettingBool('prima_diagnostics'):
+        diagnose_mpd(entry[0])
+    return entry[0], 'application/dash+xml'
