@@ -13,6 +13,7 @@
     <category label="Prima">
         <setting id="prima_use_proxy" type="bool" label="Použiť proxy pre Prima (API + AES kľúč)" default="false" />
         <setting id="prima_diagnostics" type="bool" label="Diagnostika prehrávania Prima (kodi.log)" default="false" />
+        <setting id="hbo_enabled" type="bool" label="Zobraziť HBO kanály (HBO, HBO 2, HBO 3)" default="false" />
     </category>
     <category label="STVR">
         <setting id="stvr_format" type="enum" label="Format vysielania STVR" values="M3U8 (HLS)|MPD (MPEG-DASH)" default="0" />
