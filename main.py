@@ -131,9 +131,9 @@ def run():
                 raise ValueError('Pre MPD nainštaluj a povoľ InputStream Adaptive alebo vyber M3U8 v nastaveniach.')
             item.setProperty('inputstream', 'inputstream.adaptive')
         if prima.is_hbo(channel):
-            item.setProperty('inputstream.adaptive.manifest_type', 'mpd')
-            item.setProperty('inputstream.adaptive.drm_legacy',
-                             'org.w3.clearkey|' + prima.license_key(channel))
+                    item.setProperty('inputstream.adaptive.manifest_type', 'mpd')
+                    item.setProperty('inputstream.adaptive.drm_legacy',
+                                     'org.w3.clearkey|' + prima.license_key(channel))
 
         if new_joj:
             item.setProperty('inputstream', 'inputstream.adaptive')
