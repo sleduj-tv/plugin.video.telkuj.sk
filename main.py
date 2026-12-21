@@ -11,7 +11,7 @@ import xbmcgui
 import xbmcplugin
 from resources.lib.channels import CHANNELS, resolve, load_sweet
 
-from resources.lib import epg, sweet, joj
+from resources.lib import epg, sweet, joj, prima
 from resources.lib.export import prepare, logo_path, export_playlist
 
 ADDON = xbmcaddon.Addon()
@@ -99,7 +99,10 @@ def run():
                 return
         xbmcplugin.setContent(HANDLE, 'videos')
         programmes = epg.current(PROFILE, epg_folder)
-        for key, name in (sweet.CHANNELS if category == 'sweet' else {k: v for k, v in CHANNELS.items() if k not in sweet.CHANNELS}).items():
+        channels = {k: v for k, v in CHANNELS.items() if k not in sweet.CHANNELS}
+        if category == 'telkuj' and not prima.hbo_enabled():
+            channels = {k: v for k, v in channels.items() if k not in prima.HBO_CHANNELS}
+        for key, name in channels.items():
             programme = programmes.get(key)
             title = programme.findtext('title', '') if programme is not None else (sweet.NOW.get(key, '') if category == 'sweet' else '')
             label = name + (' — [COLOR yellow]' + title + '[/COLOR]' if title else '')
@@ -127,6 +130,11 @@ def run():
             if not xbmc.getCondVisibility('System.HasAddon(inputstream.adaptive)'):
                 raise ValueError('Pre MPD nainštaluj a povoľ InputStream Adaptive alebo vyber M3U8 v nastaveniach.')
             item.setProperty('inputstream', 'inputstream.adaptive')
+        if prima.is_hbo(channel):
+            item.setProperty('inputstream.adaptive.manifest_type', 'mpd')
+            item.setProperty('inputstream.adaptive.drm_legacy',
+                             'org.w3.clearkey|' + prima.license_key(channel))
+
         if new_joj:
             item.setProperty('inputstream', 'inputstream.adaptive')
             item.setProperty('inputstream.adaptive.stream_selection_type', 'fixed-res')
@@ -136,7 +144,6 @@ def run():
         item.setContentLookup(False)
         xbmcplugin.setResolvedUrl(HANDLE, True, item)
     except Exception as exc:
-        # Never log signed playback URLs or tokens.
         xbmc.log('[Telkuj.sk] Resolver failed: ' + type(exc).__name__, xbmc.LOGERROR)
         message = str(exc) if isinstance(exc, ValueError) and type(exc) is ValueError else 'Nepodarilo sa získať vysielanie. Skontroluj pripojenie a dostupnosť stanice.'
         xbmcgui.Dialog().ok('Telkuj.sk', message)
