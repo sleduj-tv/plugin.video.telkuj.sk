@@ -21,6 +21,8 @@ ALIASES.update({'retro': ['Retro TV', 'Retro Music'], 'lux': ['Lux TV', 'Lux'], 
 
 ALIASES.update({'family': ['JOJ Family', 'TV JOJ Family'], 'jojko': ['JOJko', 'TV JOJko'], 'cs_mystery': ['CS Mystery']})
 
+ALIASES.update({'hbo': ['HBO', 'HBO HD'], 'hbo2': ['HBO 2', 'HBO2'], 'hbo3': ['HBO 3', 'HBO3']})
+
 def norm(s):
     s = unicodedata.normalize('NFKD', s or '').encode('ascii','ignore').decode().lower()
     s = re.sub(r'\b(?:hd|sd|fhd)\b','',s)
