@@ -54,10 +54,10 @@ def export_playlist(profile, addon, folder=None, epg_folder=None):
         art = ' tvg-logo="' + logo.replace('\\', '/').replace('"', '%22') + '"' if logo else ''
         lines.append('#EXTINF:-1 tvg-id="' + channel + '" tvg-name="' + name + '"' + art + ',' + name)
         if channel in prima.HBO_CHANNELS:
-            lines.append('#KODIPROP:inputstream=inputstream.adaptive')
-            lines.append('#KODIPROP:inputstream.adaptive.manifest_type=mpd')
-            lines.append('#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey')
-            lines.append('#KODIPROP:inputstream.adaptive.license_key=' + prima.license_key(channel))
+                    lines.append('#KODIPROP:inputstream=inputstream.adaptive')
+                    lines.append('#KODIPROP:inputstream.adaptive.manifest_type=mpd')
+                    lines.append('#KODIPROP:inputstream.adaptive.drm_legacy=org.w3.clearkey|' + prima.license_key(channel))
+
         lines.append(BASE + '?' + urlencode({'channel': channel}))
     with open(path + '.tmp', 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
