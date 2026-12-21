@@ -56,7 +56,6 @@ def export_playlist(profile, addon, folder=None, epg_folder=None):
         if channel in prima.HBO_CHANNELS:
                     lines.append('#KODIPROP:inputstream=inputstream.adaptive')
                     lines.append('#KODIPROP:inputstream.adaptive.manifest_type=mpd')
-                    lines.append('#KODIPROP:inputstream.adaptive.drm_legacy=org.w3.clearkey|' + prima.license_key(channel))
 
         lines.append(BASE + '?' + urlencode({'channel': channel}))
     with open(path + '.tmp', 'w', encoding='utf-8', newline='\n') as f:
