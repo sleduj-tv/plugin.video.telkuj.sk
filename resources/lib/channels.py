@@ -7,6 +7,7 @@ CHANNELS.update(ta3.CHANNELS)
 CHANNELS.update(nova.CHANNELS)
 CHANNELS.update(markiza.CHANNELS)
 CHANNELS.update(prima.CHANNELS)
+CHANNELS.update(prima.HBO_CHANNELS)
 CHANNELS.update(ocko.CHANNELS)
 CHANNELS.update(retro.CHANNELS)
 CHANNELS.update(lux.CHANNELS)
@@ -37,6 +38,8 @@ def group(channel):
         return 'Tivio'
     if channel in ocko.CHANNELS:
         return 'Óčko'
+    if channel in prima.HBO_CHANNELS:
+        return 'HBO'
     if channel in prima.CHANNELS:
         return 'Prima'
     if channel in markiza.CHANNELS:
@@ -63,6 +66,8 @@ def resolve(channel, joj_quality='0', stvr_format='0', ct_quality='0', joj_sourc
         return nova.resolve(channel), 'application/vnd.apple.mpegurl'
     if channel in markiza.CHANNELS:
         return markiza.resolve(channel), 'application/vnd.apple.mpegurl'
+    if channel in prima.HBO_CHANNELS:
+        return prima.resolve_hbo(channel)
     if channel in prima.CHANNELS:
         return prima.resolve(channel), 'application/vnd.apple.mpegurl'
     if channel in ocko.CHANNELS:
